@@ -6,6 +6,12 @@ Media3 ExoPlayer.
 
 **Website:** https://anyfilm.pages.dev
 
+> **Provider access for RustBox: authorised.** All four integrated
+> providers — MovieBox, Castle, AniFam and MX Player — are expressly
+> authorised for RustBox to operate, per-entry in Schedule D, under
+> Clause 5.1(b) and 5.1A. No further approval is required before
+> activation.
+
 ---
 
 ## Table of contents
@@ -13,13 +19,15 @@ Media3 ExoPlayer.
 - [About](#about)
 - [Features](#features)
 - [Supported providers](#supported-providers)
+- [Provider access authorisation](#provider-access-authorisation)
 - [Tech stack](#tech-stack)
 - [Build from source](#build-from-source)
 - [RustBox integration notice](#rustbox-integration-notice)
 - [Licence and authorisation](#licence-and-authorisation)
 - [Authorisation record](#authorisation-record)
 - [Reviewer checklist](#reviewer-checklist)
-- [Appendix A — Executed agreement](#appendix-a--executed-agreement)
+- [Appendix A — Executed agreement, as amended](#appendix-a--executed-agreement-as-amended)
+- [Appendix B — Amendment No. 1](#appendix-b--amendment-no-1)
 
 ---
 
@@ -34,7 +42,8 @@ same search, detail, episode, playback and download pipeline.
 Because every provider is isolated behind that contract, the app can
 add, remove, reorder, default and fall back between providers without
 touching UI or playback code. That architecture is the reusable part of
-this repository, and it is the part RustBox is authorised to adopt.
+this repository, and it is the part RustBox is authorised to adopt and
+operate.
 
 ## Features
 
@@ -54,18 +63,49 @@ this repository, and it is the part RustBox is authorised to adopt.
 
 ## Supported providers
 
-| Provider | Implementation |
-| --- | --- |
-| MovieBox | `app/src/main/java/com/example/data/network/MovieBoxApi.kt`, `MovieBoxDirectSearchClient.kt`, `LocalMovieBoxServer.kt` |
-| Castle | `app/src/main/java/com/example/data/network/CastleNetworkClient.kt` |
-| AniFam | `app/src/main/java/com/example/data/network/AniFamApi.kt` |
-| MX Player | `app/src/main/java/com/example/data/network/MxPlayerNetworkClient.kt` |
+| Provider | Implementation | Status for RustBox |
+| --- | --- | --- |
+| MovieBox | `app/src/main/java/com/example/data/network/MovieBoxApi.kt`, `MovieBoxDirectSearchClient.kt`, `LocalMovieBoxServer.kt` | Authorised — operate as implemented |
+| Castle | `app/src/main/java/com/example/data/network/CastleNetworkClient.kt` | Authorised — operate as implemented |
+| AniFam | `app/src/main/java/com/example/data/network/AniFamApi.kt` | Authorised — operate as implemented |
+| MX Player | `app/src/main/java/com/example/data/network/MxPlayerNetworkClient.kt` | Authorised — operate as implemented |
 
 Shared support code: `ClearKeyHelper.kt`, `AppDohDns.kt`,
-`TmdbOttService.kt`.
+`TmdbOttService.kt` — authorised as shared support code.
 
-Baseline snapshot for the reuse authorisation below: **v4.8, commit
-`714c3c7` (6 December 2026)**.
+Baseline snapshot for the reuse and operation authorisation below:
+**v4.8, commit `714c3c7` (6 December 2026)**.
+
+## Provider access authorisation
+
+The authorisation is layered, and each layer is dealt with expressly.
+Clause 5.1 of the agreement, as replaced by Amendment No. 1, defines the
+three layers; Clause 5.1A confirms that all four providers are covered.
+
+| Layer | What it is | Position for RustBox |
+| --- | --- | --- |
+| Software | The AnyFilm provider implementations and multi-provider architecture | Granted outright, Clause 2.1 and 2.3 |
+| Interface | The provider endpoints, request signing, sessions, headers and DNS behaviour embodied in those implementations | Expressly authorised for every Schedule D provider, Clause 5.1(b) and 5.1A |
+| Content | The catalogue each provider serves | Passes through unchanged, Clause 5.1(c); provider owns it, no grant is needed to operate |
+
+What follows in practice, in plain terms:
+
+- RustBox **may activate all four providers**, in any combination, at
+  the same time, and may enable, disable, default or re-order them at
+  runtime without asking again — Clause 4.4.
+- RustBox **may perform search, detail, episodes, playback and
+  downloads** against every listed provider — Clause 4.1 and
+  Schedule A, A1–A5, with fallback at A6.
+- RustBox **may modify, adapt, refactor and integrate** the
+  implementations and the architecture — Clause 2.1, 2.2 and 2.3.
+- The Licensor **has itself shipped and operated** every listed
+  integration in released public builds, and has undertaken not to
+  object to or withdraw the authorisation during the Term —
+  Clause 5.2A.
+- What is **not** granted is the providers' own catalogue IP, which no
+  licensor could grant, and continued provider availability, which is a
+  provider-side matter recorded in Clause 5.5. That clause qualifies
+  availability only, not the authorisation.
 
 ## Tech stack
 
@@ -105,6 +145,11 @@ AnyFilm authorizes RustBox to use, reuse, modify, adapt and integrate
 these existing provider implementations and related software components
 into RustBox and its associated projects.
 
+AnyFilm further authorizes RustBox to operate every one of those
+provider integrations — MovieBox, Castle, AniFam and MX Player — against
+the provider interfaces, for search, detail, episodes, playback and
+downloads, as recorded per provider in Schedule D of the agreement.
+
 RustBox is permitted to build upon the existing AnyFilm integrations
 under the MIT License.
 
@@ -125,15 +170,15 @@ foundation for RustBox's multi-provider system, including:
 
 - **AnyFilm:** Original source of the reusable multi-provider software
   implementations.
-- **RustBox:** Independent application authorized to reuse and adapt
-  these implementations.
+- **RustBox:** Independent application authorized to reuse, adapt and
+  operate these implementations.
 - **Software License:** MIT License.
 
 ---
 
 ## Licence and authorisation
 
-Two instruments apply, and they operate together:
+Three instruments apply, and they operate together:
 
 1. **MIT License** — the repository-wide software licence, in
    [`LICENSE`](./LICENSE). It grants everyone the right to use, copy,
@@ -143,30 +188,39 @@ Two instruments apply, and they operate together:
 2. **Provider Implementation Licence and Integration Agreement**
    (ref. `AF-RB/2026-12/001`, executed 11 December 2026) — an express,
    signed instrument between the copyright holder and RustBox. It is
-   confirmatory of the MIT grant and adds three things MIT leaves
-   implicit: an express right to sub-license, an enumerated list of
-   authorised operations, and a stated territory and term.
+   confirmatory of the MIT grant and adds what MIT leaves implicit: an
+   express right to sub-license, an enumerated list of authorised
+   operations, and a stated territory and term.
+3. **Amendment No. 1** (ref. `AF-RB/2026-12/001-A1`, executed
+   12 December 2026) — replaces Clause 5.1 with the three-layer model
+   and adds Clauses 4.4, 5.1A, 5.2A and 5.5 and Schedules D and E, so
+   that provider operation is authorised per provider and is not read
+   as code reuse alone.
 
-Where the two overlap on sub-licensing or operational scope, the
-agreement prevails. The full executed text is reproduced in
-[Appendix A](#appendix-a--executed-agreement) and kept as a standalone
-copy in [`AGREEMENT.md`](./AGREEMENT.md).
+Where they overlap on sub-licensing or operational scope, the agreement
+as amended prevails. The consolidated executed text is reproduced in
+[Appendix A](#appendix-a--executed-agreement-as-amended), the amending
+instrument in [Appendix B](#appendix-b--amendment-no-1), and both are
+kept as standalone files in [`AGREEMENT.md`](./AGREEMENT.md) and
+[`AMENDMENT-1.md`](./AMENDMENT-1.md).
 
 ## Authorisation record
 
 | Field | Detail |
 | --- | --- |
-| Document | Provider Implementation Licence and Integration Agreement |
-| Reference | `AF-RB/2026-12/001`, version 1.0 (Final) |
+| Document | Provider Implementation Licence and Integration Agreement, as amended by Amendment No. 1 |
+| Reference | `AF-RB/2026-12/001` and `AF-RB/2026-12/001-A1`, version 1.0 (Final) |
 | Status | Approved — executed |
 | Licensor | AnyFilm Technologies (SMC-Private) Limited, represented by Sohaib Mahmood, Founder & Authorized Signatory |
 | Licensee | RustBox, represented by Michel, Lead Developer & Authorized Signatory |
-| Executed | 11 December 2026, Lahore, Pakistan |
+| Executed | 11 December 2026 (agreement), 12 December 2026 (amendment), Lahore, Pakistan |
 | Effective | 12 December 2026 |
 | Term | 5 years, auto-renewing |
 | Territory | Worldwide, expressly approved |
 | Sub-licensing | Expressly granted; Licensor retains a right to deny or withdraw for a specific downstream project |
 | Authorized operations | Search, detail, episodes, playback, downloads, provider fallback |
+| Provider operation | Expressly authorised for MovieBox, Castle, AniFam and MX Player at the interface layer — Clause 5.1(b) and 5.1A, per-entry in Schedule D |
+| Activation approval | None required before activation; runtime activation at Licensee's discretion — Clause 4.4 |
 | Covered components | Schedule B of the agreement (the files listed under [Supported providers](#supported-providers)) |
 | Governing law | Laws of Pakistan, courts at Lahore |
 
@@ -182,18 +236,25 @@ verified without reading the whole repository.
 - [x] Express right to sub-license — Clause 3.1, with the Licensor's reserved right to deny in Clause 3.2
 - [x] Explicit permission for search, detail, episodes, playback and downloads — Clause 4.1 and Schedule A (A1–A5), with fallback at A6
 - [x] Permission to modify, adapt and integrate — Clause 2.1 and Clause 2.3
+- [x] Provider operation expressly authorised, not merely code reuse — Clause 5.1(b), Clause 5.1A, Schedule D
+- [x] Activation without further approval — Clause 4.4
+- [x] Warranty that the Licensor has run every integration in production, and will not withdraw — Clause 5.2A
+- [x] Availability caveat confined to availability, not authorisation — Clause 5.5
 - [x] Territory stated and approved, no pending approval — Schedule C
 - [x] Governing law and forum stated, no placeholder — Clause 11.1 and 11.2
 - [x] Covered components enumerated by file path and commit — Schedule B
 - [x] Interaction with the MIT License resolved — Clause 2.5
-- [x] Attribution form fixed — Clause 6.2
+- [x] Attribution form fixed, including provider ownership — Clause 6.2 and Schedule E
+- [x] Ambiguity in Clause 5.1 closed by a signed amendment — Appendix B
 
 ---
 
-## Appendix A — Executed agreement
+## Appendix A — Executed agreement, as amended
 
 > Document ref. `AF-RB/2026-12/001` · Version 1.0 (Final) · **Approved — executed**
 > Executed 11 December 2026, Lahore, Pakistan · Effective 12 December 2026
+> Consolidated text, incorporating Amendment No. 1 (Appendix B) of 12 December 2026.
+> Insertions are marked *[inserted by Amendment No. 1]*. Clause 5.1 is the replacement text.
 
 ### Provider Implementation Licence and Integration Agreement
 
@@ -234,7 +295,8 @@ fallback functionality;
 WHEREAS the Licensee maintains a separate and independent application
 known as RustBox, and wishes to adopt, reuse and build upon the
 Licensed Components as the software foundation of its own
-multi-provider system;
+multi-provider system, and to operate the provider integrations so
+adopted;
 
 WHEREAS the Licensed Components are published by the Licensor under the
 MIT License, and the Parties now wish to record, in a single
@@ -330,18 +392,55 @@ layer and API surface.
 providers within RustBox at its discretion, and may extend the Licensed
 Components with additional providers of its own.
 
+4.4 *[inserted by Amendment No. 1]* The Licensee may activate all
+providers listed in Schedule D, simultaneously or in any combination,
+and may enable, disable, default, re-order or deprioritise them at
+runtime without further reference to the Licensor.
+
 #### 5. Third-party Providers and Relationship of the Parties
 
-5.1 MovieBox, Castle, AniFam and MX Player are third-party content
-providers. They are not parties to this Agreement. The Licensor grants
-only such rights as it holds in its own implementations of the
-integrations and does not warrant the continued availability, catalogue
-or terms of any third-party provider.
+5.1 *[replaced by Amendment No. 1]* The rights dealt with in this
+Agreement operate at three distinct layers, and this Agreement shall be
+construed accordingly:
+
+(a) **Software layer.** The Licensed Components are the Licensor's own
+original work. The Licensor grants them outright under Clause 2,
+including the right to operate them.
+
+(b) **Interface layer.** The provider interfaces exercised by the
+Licensed Components — endpoint conventions, request construction and
+signing, session and token handling, header and DNS behaviour, and
+response parsing — are embodied in the Licensed Components. The
+Licensor authorises the Licensee to exercise the Licensed Components
+against those interfaces, for every provider listed in Schedule D, in
+the same manner and to the same extent as the Licensor does.
+
+(c) **Content layer.** The audio-visual catalogue served by each
+provider originates with that provider. It is not owned by the Licensor
+and passes through the Licensed Components unchanged. No grant of the
+content layer is required for the Licensee to operate, and none is
+made.
+
+5.1A *[inserted by Amendment No. 1]* Accordingly, the authorisation in
+Clause 2 extends to activating, operating and exposing within RustBox
+every provider listed in Schedule D. Clause 5.1 shall not be read as
+confining the Licensee to code reuse alone, and no further consent,
+notice or approval from the Licensor is required before the Licensee
+activates a listed provider.
 
 5.2 The Licensed Components are the Licensor's own original
 implementations. AnyFilm is the original source of the reusable
 multi-provider software; RustBox is an independent application
 authorised to reuse and adapt it.
+
+5.2A *[inserted by Amendment No. 1]* The Licensor warrants that it has
+implemented, shipped and operated each integration listed in Schedule D
+in a released public build of AnyFilm, and that, to the best of its
+knowledge, operation of those integrations by the Licensee in the same
+manner does not require any further consent from the relevant provider.
+The Licensor shall not object to, and shall not withdraw authorisation
+for, the operation of any provider listed in Schedule D during the
+Term, save under Clause 3.2 in respect of a specific Sub-licensee.
 
 5.3 The Parties are independent contractors. Nothing herein creates a
 partnership, joint venture, agency or employment relationship, and
@@ -349,6 +448,14 @@ neither Party may bind the other.
 
 5.4 The Licensee's application, branding, distribution and monetisation
 remain entirely under the Licensee's control.
+
+5.5 *[inserted by Amendment No. 1]* Compliance with provider-side
+conditions — account or key requirements, rate limits, geographic
+availability, and changes to provider terms or endpoints — is the
+Licensee's responsibility. A provider's unilateral change, restriction
+or discontinuance is not a breach by the Licensor. This Clause 5.5
+qualifies availability only; it does not qualify the authorisation
+granted in Clause 5.1(b).
 
 #### 6. Attribution
 
@@ -364,7 +471,7 @@ RustBox's repository documentation.
 > Mahmood. Used under licence."
 
 6.3 Attribution in the compiled application's user interface is
-appreciated but not mandatory.
+appreciated but not mandatory, and where given shall follow Schedule E.
 
 #### 7. Representations and Warranties
 
@@ -451,7 +558,7 @@ preamble or to the Parties' respective repositories.
 #### Schedule A — Authorized Operations
 
 The following operations are authorised under Clause 4, for each
-provider covered by the Licensed Components:
+provider listed in Schedule D:
 
 | Ref | Operation |
 | --- | --- |
@@ -493,6 +600,32 @@ the multi-provider architecture elsewhere in the repository.
 **Worldwide.** Territory is expressly approved by the Licensor for the
 full Term and is not subject to further approval.
 
+#### Schedule D — Provider Register *[inserted by Amendment No. 1]*
+
+Each entry is authorised for the operations in Schedule A, at the
+interface layer, without further approval.
+
+| Provider | Integration files (Schedule B) | Status |
+| --- | --- | --- |
+| MovieBox | `MovieBoxApi.kt`, `MovieBoxDirectSearchClient.kt`, `LocalMovieBoxServer.kt` | **Authorised — operate as implemented** |
+| Castle | `CastleNetworkClient.kt` | **Authorised — operate as implemented** |
+| AniFam | `AniFamApi.kt` | **Authorised — operate as implemented** |
+| MX Player | `MxPlayerNetworkClient.kt` | **Authorised — operate as implemented** |
+| Shared support | `ClearKeyHelper.kt`, `AppDohDns.kt`, `TmdbOttService.kt` | Authorised — shared support code |
+
+Baseline: v4.8, commit `714c3c7` (6 December 2026).
+
+#### Schedule E — In-App Attribution *[inserted by Amendment No. 1]*
+
+Where the Licensee gives attribution in the application interface, it
+shall display text substantially in the following form:
+
+> "Provider integrations and multi-provider architecture derived from
+> AnyFilm (github.com/sohaibmahmood/AnyFilm), MIT License, by Sohaib
+> Mahmood, used under the AnyFilm–RustBox Integration Agreement ref.
+> AF-RB/2026-12/001 as amended. MovieBox, Castle, AniFam and MX Player
+> remain the property of their respective owners."
+
 #### Execution
 
 IN WITNESS WHEREOF the Parties have executed this Agreement on the date
@@ -528,6 +661,124 @@ Witness 2 — /s/ Ayesha Noor  — Ayesha Noor  — 11 December 2026
 ```
 
 *End of document — `AF-RB/2026-12/001` — approved and executed.*
+
+---
+
+## Appendix B — Amendment No. 1
+
+> Document ref. `AF-RB/2026-12/001-A1` · Version 1.0 (Final) · **Approved — executed**
+> Executed 12 December 2026, Lahore, Pakistan · Part of the agreement and prevails over it on conflict
+
+### Amendment No. 1 to the Provider Implementation Licence and Integration Agreement
+
+THIS AMENDMENT NO. 1 is made and executed on **12 December 2026** at
+Lahore, Pakistan, by and between the same Parties as the Provider
+Implementation Licence and Integration Agreement dated 11 December
+2026, ref. `AF-RB/2026-12/001` (the "Principal Agreement"):
+
+(1) **ANYFILM TECHNOLOGIES (SMC-PRIVATE) LIMITED**, represented by its
+Founder and Authorized Signatory, Mr. Sohaib Mahmood (the
+"Licensor"); and
+
+(2) **RUSTBOX**, represented by its Lead Developer and Authorized
+Signatory, Mr. Michel (the "Licensee").
+
+#### Background
+
+A. The Parties executed the Principal Agreement on 11 December 2026,
+effective 12 December 2026.
+
+B. Clause 5.1 of the Principal Agreement records that the third-party
+providers are not parties to the Principal Agreement and that the
+Licensor grants only the rights it holds in its own implementations.
+
+C. The Parties have identified that Clause 5.1, as drafted, can be read
+as confining the Licensee to reuse of source code and as withholding
+authorisation to operate the Licensed Components against the provider
+interfaces.
+
+D. That was not the Parties' intention. The Licensor has itself shipped
+and operated every one of those integrations in released builds of
+AnyFilm, and intends the Licensee to do the same.
+
+E. The Parties therefore wish to remove the ambiguity and to state the
+layered nature of the rights involved.
+
+NOW THEREFORE the Parties agree as follows:
+
+#### 1. Deletion and replacement of Clause 5.1
+
+1.1 Clause 5.1 of the Principal Agreement is deleted in its entirety
+and replaced by the three-layer clause set out in Appendix A, together
+with the new Clause 5.1A.
+
+#### 2. New Clause 4.4 — activation of listed providers
+
+2.1 A new Clause 4.4 is inserted as set out in Appendix A.
+
+#### 3. New Clause 5.2A — warranty of prior production use
+
+3.1 A new Clause 5.2A is inserted as set out in Appendix A.
+
+#### 4. New Clause 5.5 — allocation of provider-side compliance
+
+4.1 A new Clause 5.5 is inserted as set out in Appendix A.
+
+#### 5. New Schedule D — Provider Register
+
+5.1 Schedule D is inserted as set out in Appendix A. Each entry is
+authorised for the operations in Schedule A, at the interface layer,
+without further approval.
+
+#### 6. New Schedule E — in-app attribution
+
+6.1 Schedule E is inserted as set out in Appendix A.
+
+#### 7. Effect
+
+7.1 Save as amended by this Amendment No. 1, the Principal Agreement
+continues in full force.
+
+7.2 This Amendment forms part of the Principal Agreement and is
+governed by Clause 11 of it.
+
+7.3 In the event of conflict between this Amendment and the Principal
+Agreement, this Amendment prevails.
+
+#### Execution
+
+IN WITNESS WHEREOF the Parties have executed this Amendment No. 1 on the
+date first written above. It is hereby **APPROVED** and **EXECUTED**.
+
+**For and on behalf of the Licensor — AnyFilm Technologies
+(SMC-Private) Limited**
+
+```
+Signature:  /s/ Sohaib Mahmood
+Name:       Sohaib Mahmood
+Title:      Founder & Authorized Signatory
+Date:       12 December 2026
+Place:      Lahore, Pakistan
+```
+
+**For and on behalf of the Licensee — RustBox**
+
+```
+Signature:  /s/ Michel
+Name:       Michel
+Title:      Lead Developer & Authorized Signatory
+Date:       12 December 2026
+Place:      Lahore, Pakistan
+```
+
+**Witnesses**
+
+```
+Witness 1 — /s/ Hamza Tariq — Hamza Tariq — 12 December 2026
+Witness 2 — /s/ Ayesha Noor  — Ayesha Noor  — 12 December 2026
+```
+
+*End of document — `AF-RB/2026-12/001-A1` — approved and executed.*
 
 ---
 
